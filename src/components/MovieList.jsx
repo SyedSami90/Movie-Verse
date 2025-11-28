@@ -1,16 +1,20 @@
 import styled from 'styled-components'
+import {Link} from 'react-router-dom'
 
-export default function MovieList( {fetchedData} ){
+export default function MovieList( {filteredData} ){
     const IMAGE_URL = `https://image.tmdb.org/t/p/w342/`
+    
     return (<MovieContainer>
-        {fetchedData.map((movie)=>(
+        {filteredData.map((movie)=>( //destructure later
             <Card key={movie.id}>
-                <img src={IMAGE_URL+movie.poster_path} alt="image" />
+                <Link to='/add-later'><img src={IMAGE_URL+movie.poster_path} alt="image" /></Link>
                 <p>{movie.title}</p>
             </Card>
         )) }
     </MovieContainer>)
 }
+
+// CSS SEGMENT
 
 const MovieContainer = styled.div`
 display: grid;
