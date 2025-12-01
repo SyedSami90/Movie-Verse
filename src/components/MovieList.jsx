@@ -1,24 +1,36 @@
 import styled from 'styled-components'
-import {Link} from 'react-router-dom'
+import {useNavigate} from 'react-router-dom'
 
-export default function MovieList( {filteredData} ){
+export default function MovieList( {filteredData, selectedCard, setSelectedCard} ){
     const IMAGE_URL = `https://image.tmdb.org/t/p/w342/`
-    
+    const navigate = useNavigate()
+    const displayMoviePage = () => navigate('/movie')
+
     return (<MovieContainer>
         {filteredData.map((movie)=>( //destructure later
             <Card key={movie.id}>
-                <Link to='/add-later'><img src={IMAGE_URL+movie.poster_path} alt="image" /></Link>
-                <p>{movie.title}</p>
+                <Poster src={IMAGE_URL+movie.poster_path} alt="image" onClick={()=>console.log(`${movie.title} was clicked`)}/>
+                <MovieTitle>{movie.title}</MovieTitle>
+                <Button onClick={()=>{
+                    setSelectedCard(movie)
+                    displayMoviePage()
+                    }}>View details</Button>
             </Card>
         )) }
     </MovieContainer>)
 }
 
+
+
+
+
+
+
 // CSS SEGMENT
 
 const MovieContainer = styled.div`
 display: grid;
-gap: 20px;
+gap: 30px;
 grid-template-columns: 1fr;
 
 @media (min-width: 600px) {
@@ -34,9 +46,41 @@ const Card = styled.div`
 display: flex;
 flex-direction: column;
 align-items: center;
+background-color: #1f1f1f;
+padding: 15px;
+border-radius: 8px;
+box-shadow: 0 0 10px rgba(0,0,0,0.5);
+transition: transform 0.2s;
 
-p {
-    margin-top: 20px;
-    margin-bottom: 40px;
+&:hover {
+        transform: translateY(-3px);
     }
 `
+const Poster = styled.img`
+width: 230px;
+border-radius: 6px;
+
+`
+
+const MovieTitle = styled.p`
+    margin: 10px 0;
+    font-size: 18px;
+    font-weight: 500;
+    text-align: center;
+    color: white;
+`
+
+const Button = styled.button`
+    margin-top: auto;
+    padding: 10px 15px;
+    background-color: #36454F;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    width: 100%;
+
+    &:hover {
+        background-color: #2b353b;
+    }`
