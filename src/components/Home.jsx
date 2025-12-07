@@ -21,6 +21,7 @@ export default function Home({selectedCard, setSelectedCard, searchedValue, setS
       const url = `https://api.themoviedb.org/3/search/movie?api_key=72e0fb7c198e3656ea6f748a44883ecd&query=${query}`
       try {
         setIsLoading(true)
+        
         const response = await fetch(url)
 
         if (!response.ok) throw new Error("HTTP error " + response.status)

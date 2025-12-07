@@ -1,20 +1,61 @@
 import styled from 'styled-components'
 import {useState} from 'react'
-
-import {Routes, Route} from 'react-router-dom'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import Home from './components/Home'
 import MoviePage from './components/MoviePage'
+import HomePage from './pages/HomePage'
+import {ComingSoon,Trending,TopRated, Details} from './loader/Load'
+import MovieListPage from './components/MovieListPage'
+import MoviePageDetails from './components/MoviePageDetails'
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <HomePage/>, //This component displays the input, the upper headings and the 3 category buttons 
+    children: [
+      {
+        index: true,
+        element: <MovieListPage/>, //appends to the HomePage. Displays upcoming movies
+        loader: ComingSoon
+      },
+      {
+        path: ':id',
+        element: <MoviePageDetails/>,
+        loader: Details
+      },
+      {
+        path: 'trending',
+        element: <MovieListPage/>,
+        loader: Trending
+      },
+      {
+        path: 'trending/:id',
+        element: <MoviePageDetails/>,
+        loader: Details
+      },
+      {
+        path: 'toprated',
+        element: <MovieListPage/>,
+        loader: TopRated
+      },
+      {
+        path: 'toprated/:id',
+        element: <MoviePageDetails/>,
+        loader: Details
+      }
+
+    ]
+  },
+  {
+    path: '/movie',
+    // element: <MoviePage/>
+  }
+])
 
 export default function App(){
-  const [selectedCard, setSelectedCard] = useState(null)
-  const [searchedValue, setSearchedValue] = useState(null)
+  
   return (<>
-    
-    <Routes>
-      <Route path='/' element={<Home selectedCard={selectedCard} setSelectedCard={setSelectedCard} searchedValue={searchedValue} setSearchedValue={setSearchedValue}/>}></Route>
-      {/* <Route path={searchedValue} element={}></Route> */}
-      <Route path='/movie' element={<MoviePage selectedCard={selectedCard}/>}></Route> 
-    </Routes>
+
+    <RouterProvider router={router}></RouterProvider>
   </>)
 }
 

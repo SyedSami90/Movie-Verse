@@ -18,10 +18,8 @@ const GlobalStyle = createGlobalStyle`
   }`
 
 createRoot(document.getElementById('root')).render(
-  <BrowserRouter>
   <StrictMode>
     <GlobalStyle/>
     <App />
   </StrictMode>
-  </BrowserRouter>
 )
