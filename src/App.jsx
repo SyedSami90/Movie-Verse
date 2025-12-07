@@ -58,7 +58,9 @@ export default function App(){
     <RouterProvider router={router}></RouterProvider>
   </>)
 }
-
+// minor updates to add:
+// 1) Let the users know which category page they are on
+// 2) improve the designs of the details page
 
 
 

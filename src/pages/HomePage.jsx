@@ -2,13 +2,20 @@ import styled, {keyframes} from 'styled-components'
 import {useState, useRef} from 'react'
 import { IoIosSearch } from "react-icons/io";
 import { HiMagnifyingGlass } from "react-icons/hi2";
-import { Outlet, useNavigate } from 'react-router-dom';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import Heading from '../components/Heading'
 
     
 export default function HomePage(){
     const inputRef = useRef()
     const navigate = useNavigate()
+    const location = useLocation()
+    const getHeading = ()=> {
+    if (location.pathname === '/') return 'Upcoming Movies'
+    if (location.pathname.includes('trending')) return 'Trending Movies'
+    if (location.pathname.includes('toprated')) return 'Top Rated Movies';
+    return ''
+    }
     const searchMovie = () => { 
         let value = inputRef.current.value.trim()
         setSearchedValue(value)
@@ -31,7 +38,7 @@ export default function HomePage(){
            <button onClick={()=> navigate('trending')}>Trending</button>   
            <button onClick={()=>navigate('toprated')}>Top Rated</button>   
         </ButtonList>
-        <Heading/>
+        <Heading text={getHeading()}/>
 
         <Outlet/>
     </HomePageWrapper>)
