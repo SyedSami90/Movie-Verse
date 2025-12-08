@@ -1,11 +1,16 @@
 import styled from 'styled-components'
-import {useNavigate} from 'react-router-dom'
+import {useNavigate, useParams} from 'react-router-dom'
+import { useContext } from 'react'
+import { GlobalContext } from '../GlobalContext'
 
-export default function MovieList( {filteredData, selectedCard, setSelectedCard} ){
+export default function MovieList( ){
+    const {movie} = useParams()
+    console.log('hi there i AM 1')
+    const {filteredData, selectedCard, setSelectedCard} = useContext(GlobalContext)
+    console.log('hi there i AM 2')
     const IMAGE_URL = `https://image.tmdb.org/t/p/w342/`
     const navigate = useNavigate()
-    const displayMoviePage = () => navigate('/movie')
-
+    // const displayMoviePage = () => navigate('movie')
     return (<MovieContainer>
         {filteredData.map((movie)=>( //destructure later
             <Card key={movie.id}>
@@ -13,7 +18,6 @@ export default function MovieList( {filteredData, selectedCard, setSelectedCard}
                 <MovieTitle>{movie.title}</MovieTitle>
                 <Button onClick={()=>{
                     setSelectedCard(movie)
-                    displayMoviePage()
                     }}>View details</Button>
             </Card>
         )) }

@@ -7,6 +7,8 @@ import HomePage from './pages/HomePage'
 import {ComingSoon,Trending,TopRated, Details} from './loader/Load'
 import MovieListPage from './components/MovieListPage'
 import MoviePageDetails from './components/MoviePageDetails'
+import { GlobalProvider } from './GlobalContext'
+import MovieList from './components/MovieList'
 const router = createBrowserRouter([
   {
     path: '/',
@@ -21,6 +23,10 @@ const router = createBrowserRouter([
         path: ':id',
         element: <MoviePageDetails/>,
         loader: Details
+      },
+      {
+        path: ':movie',
+        element: <MovieList/>
       },
       {
         path: 'trending',
@@ -44,22 +50,19 @@ const router = createBrowserRouter([
       }
 
     ]
-  },
-  {
-    path: '/movie',
-    // element: <MoviePage/>
   }
+  
 ])
 
 export default function App(){
   
   return (<>
-
-    <RouterProvider router={router}></RouterProvider>
+    <GlobalProvider>
+      <RouterProvider router={router}></RouterProvider>
+    </GlobalProvider>
   </>)
 }
 // minor updates to add:
-// 1) Let the users know which category page they are on
 // 2) improve the designs of the details page
 
 
