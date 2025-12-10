@@ -1,14 +1,11 @@
 import styled from 'styled-components'
 import { useNavigate } from 'react-router-dom'
+import { useContext } from 'react'
 
-export default function MoviePage({ selectedCard }) {
-
+export default function MoviePage() {
+    const {selectedCard} = useContext()
     const navigate = useNavigate()
     const imageUrl = 'https://image.tmdb.org/t/p/w500/'
-
-    const goHome = () => {
-        navigate('/')
-    }
 
     return (
         <PageWrapper>

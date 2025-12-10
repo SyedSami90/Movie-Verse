@@ -1,7 +1,4 @@
-import styled from 'styled-components'
-import {useState} from 'react'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import Home from './components/Home'
 import MoviePage from './components/MoviePage'
 import HomePage from './pages/HomePage'
 import {ComingSoon,Trending,TopRated, Details} from './loader/Load'
@@ -9,49 +6,60 @@ import MovieListPage from './components/MovieListPage'
 import MoviePageDetails from './components/MoviePageDetails'
 import { GlobalProvider } from './GlobalContext'
 import MovieList from './components/MovieList'
+import NotFound from './pages/NotFound'
 const router = createBrowserRouter([
   {
     path: '/',
     element: <HomePage/>, //This component displays the input, the upper headings and the 3 category buttons 
+    errorElement: <NotFound/>,
     children: [
       {
         index: true,
         element: <MovieListPage/>, //appends to the HomePage. Displays upcoming movies
         loader: ComingSoon
       },
+      
       {
-        path: ':id',
-        element: <MoviePageDetails/>,
-        loader: Details
+        path: 'search/:movie',
+        element: <MovieList/>, //displays the user typed movies
       },
-      {
-        path: ':movie',
-        element: <MovieList/>
-      },
+      
       {
         path: 'trending',
         element: <MovieListPage/>,
         loader: Trending
       },
-      {
-        path: 'trending/:id',
-        element: <MoviePageDetails/>,
-        loader: Details
-      },
+      
       {
         path: 'toprated',
         element: <MovieListPage/>,
         loader: TopRated
       },
-      {
-        path: 'toprated/:id',
-        element: <MoviePageDetails/>,
-        loader: Details
-      }
-
+      
     ]
+    //below displays the details page for the upcoming, searched movie, trending and toprated respectively
+  },
+  {
+    path: ':id',
+    element: <MoviePageDetails/>,
+    loader: Details
+  },
+  {
+    path: '/search/movie/:id',
+    element: <MoviePageDetails/>,
+    loader: Details
+  },
+  {
+    path: 'trending/:id',
+    element: <MoviePageDetails/>,
+    loader: Details
+  },
+  {
+    path: 'toprated/:id',
+    element: <MoviePageDetails/>,
+    loader: Details
   }
-  
+
 ])
 
 export default function App(){
@@ -62,8 +70,10 @@ export default function App(){
     </GlobalProvider>
   </>)
 }
-// minor updates to add:
-// 2) improve the designs of the details page
+
+// Fixes to be made:-
+// 2) Display the proper ids
+
 
 
 

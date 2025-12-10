@@ -1,10 +1,14 @@
-import { useLoaderData, useParams, Outlet } from "react-router-dom"
+import { useLoaderData, useParams, Outlet, useNavigate } from "react-router-dom"
 import styled from 'styled-components'
 export default function ComingSoonPageDetails(){
     const IMAGE_URL = `https://image.tmdb.org/t/p/w342/`
     const {id} = useParams()
     const details = useLoaderData()
+    const navigate = useNavigate()
     
+    const goPreviousPage = ()=>{
+        navigate(-1)
+    }
     return (
         <PageWrapper>
             
@@ -18,6 +22,7 @@ export default function ComingSoonPageDetails(){
                     {details.overview}
                 </Description>
             </ContentRow>
+            <Button onClick={goPreviousPage}>Close</Button>
         </PageWrapper>
     )
 }

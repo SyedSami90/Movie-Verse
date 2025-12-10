@@ -170,12 +170,5 @@ margin-top: 50px;
   margin: 50px auto;
 `;
 
-const NoResults = styled.div`
-text-align: center;
-  p {
-    font-size: 18px;
-    margin-bottom: 20px;
-  }
 
-`
 

@@ -1,4 +1,4 @@
-import styled, {keyframes} from 'styled-components'
+import styled from 'styled-components'
 import {useState, useRef, useContext} from 'react'
 import { IoIosSearch } from "react-icons/io";
 import { HiMagnifyingGlass } from "react-icons/hi2";
@@ -13,10 +13,8 @@ export default function HomePage(){
     const location = useLocation()
 
     const [error, setError] = useState(false)
-    const [isLoading, setIsLoading] = useState(false)
-    const {searchedValue,setSearchedValue, setFetchedData} = useContext(GlobalContext)
+    const {searchedValue,setSearchedValue, setFetchedData,setFilteredData, fetchedData, filteredData, isLoading, setIsLoading} = useContext(GlobalContext)
 
-    const [filteredData, setFilteredData] = useState(null)
     
     const getHeading = ()=> {
     if (location.pathname === '/') return 'Upcoming Movies'
@@ -24,27 +22,29 @@ export default function HomePage(){
     if (location.pathname.includes('toprated')) return 'Top Rated Movies';
     return ''
     }
+    let content, empty;
 
     const fetchData = async(query) => {
+      
       const url = `https://api.themoviedb.org/3/search/movie?api_key=72e0fb7c198e3656ea6f748a44883ecd&query=${query}`
       try {
         setIsLoading(true) //when loading is set to true make the page display a loading animation
-        
         const response = await fetch(url)
-
         if (!response.ok) throw new Error("HTTP error " + response.status)
         const data = await response.json()
         const results = data.results ?? []
         setFetchedData(results) 
-
         const searchedValue = inputRef.current.value.trim().toLowerCase()
 
         const filtered = results.filter((movie)=>
       movie.title.toLowerCase().includes(searchedValue.toLowerCase()))
-        setFilteredData(filtered)
+  
+        setFilteredData(prev => {
+          return filtered})
 
       }
       catch (err){
+        console.log(err)
         setError(true)
       }
       finally {
@@ -58,8 +58,10 @@ export default function HomePage(){
         if (value === '') return //if user types nothing, no fetch request is made
         console.log(`request sent with the query being ${value}`)
         fetchData(value) //a request is made to the api using the typed input
-        navigate('movie')
+        navigate('search/movie')
     }
+
+    
 
     return (<HomePageWrapper>
         <InputContainer>
@@ -71,14 +73,14 @@ export default function HomePage(){
                 <Button onClick={searchMovie}>Search</Button>
             </Input>
         </InputContainer>
-
+        
         <ButtonList>
            <button onClick={()=>navigate('/')}>Coming Soon</button>
            <button onClick={()=> navigate('trending')}>Trending</button>   
            <button onClick={()=>navigate('toprated')}>Top Rated</button>   
         </ButtonList>
         <Heading text={getHeading()}/>
-
+        
         <Outlet/>
     </HomePageWrapper>)
 }
@@ -151,7 +153,15 @@ button {
     border-radius: 5px;
     font-size: 17px;
     color: white;
+    transition: background-color 0.2s;
+    &:hover {
+      background-color: #2b353b;
+    }
 
 }
-
 `
+
+
+
+
+

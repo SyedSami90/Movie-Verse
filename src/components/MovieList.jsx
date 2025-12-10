@@ -1,32 +1,51 @@
-import styled from 'styled-components'
+import styled, {keyframes} from 'styled-components'
 import {useNavigate, useParams} from 'react-router-dom'
 import { useContext } from 'react'
 import { GlobalContext } from '../GlobalContext'
+import { HiMagnifyingGlass } from "react-icons/hi2";
 
 export default function MovieList( ){
     const {movie} = useParams()
-    console.log('hi there i AM 1')
-    const {filteredData, selectedCard, setSelectedCard} = useContext(GlobalContext)
-    console.log('hi there i AM 2')
+    console.log(`value of movie is ${movie}`)
+    const {filteredData, selectedCard, setSelectedCard, isLoading, setIsLoading} = useContext(GlobalContext)
     const IMAGE_URL = `https://image.tmdb.org/t/p/w342/`
     const navigate = useNavigate()
-    // const displayMoviePage = () => navigate('movie')
-    return (<MovieContainer>
-        {filteredData.map((movie)=>( //destructure later
-            <Card key={movie.id}>
-                <Poster src={IMAGE_URL+movie.poster_path} alt="image" onClick={()=>console.log(`${movie.title} was clicked`)}/>
-                <MovieTitle>{movie.title}</MovieTitle>
-                <Button onClick={()=>{
-                    setSelectedCard(movie)
-                    }}>View details</Button>
-            </Card>
-        )) }
-    </MovieContainer>)
+    let empty;
+
+    if (filteredData?.length === 0){
+        empty = <NoResults>
+              <p>We cannot find any matches for your search term.</p>
+              <HiMagnifyingGlass size={70}/>
+              </NoResults>
+    }
+
+    return (
+  <MovieContainer>
+  {isLoading ? (
+    <Loading />
+  ) : (
+    <>
+      {filteredData.map((movie) => (
+        <Card key={movie.id}>
+          <Poster
+            src={IMAGE_URL + movie.poster_path}
+            alt="image"
+            onClick={() => console.log(`${movie.title} was clicked`)}
+          />
+          <MovieTitle>{movie.title}</MovieTitle>
+          <Button onClick={() => { 
+            navigate(`/search/movie/${movie.id}`)
+            setSelectedCard(movie)}}>View details</Button>
+        </Card>
+      ))}
+      {empty} 
+      {/* {empty} displays the empty page if filteredData's length is 0 */}
+    </>
+  )}
+</MovieContainer>
+);
+
 }
-
-
-
-
 
 
 
@@ -88,3 +107,31 @@ const Button = styled.button`
     &:hover {
         background-color: #2b353b;
     }`
+
+const spin = keyframes`
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+ ;`
+
+const Loading = styled.div`
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: ${spin} 1s linear infinite;
+  place-self: center;
+  grid-column: 1 / -1;
+`;
+
+const NoResults = styled.div`
+margin-top: 20px;
+text-align: center;
+place-self: center;
+grid-column: 1 / -1;
+  p {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+`
